@@ -13,10 +13,15 @@ jobs:
         shell: msys2 {0}
 
     steps:
+      - name: Enable Git Long Paths
+        shell: cmd
+        run: git config --system core.longpaths true
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: true
+
 
       - name: Setup MSYS2 & Qt6 dependencies
         uses: msys2/setup-msys2@v2
